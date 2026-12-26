@@ -1,0 +1,12 @@
+# Only the playable public demo and its documentation belong here.
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/app.js
+!/style.css
+!/landscape.js
+!/README.md
+!/LICENSE
+!/docs/
+!/docs/moods.jpg

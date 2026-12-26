@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="author" content="大Z 张子健">
+  <meta property="og:title" content="把心事拼成画 · 纸上山海 · 大Z">
+  <meta property="og:description" content="用指尖推开纸山，写一句心情，带走一幅山水海报。">
+  <meta property="og:image" content="https://w7jzgwsmz2-dot.github.io/paper-moods/docs/moods.jpg">
+  <meta name="description" content="用指尖推开纸山，写一句心情，带走一幅山水海报。">
+  <title>把心事拼成画 · 纸上山海</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./landscape.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <span class="brand"><svg width="32" height="24" aria-hidden="true" viewBox="0 0 32 24">
+      <circle cx="17" cy="9" r="8" fill="#f28050"/>
+      <path d="M0 12L9 9L21 19L32 12V23H0Z" fill="#224d50"/>
+      <path d="M5 23L24 9L32 8V23Z" fill="#609b92"/>
+    </svg>纸上山海 <small lang="en">PAPER MOODS</small></span>
+    <a class="author" href="https://github.com/w7jzgwsmz2-dot" target="_blank" rel="noopener noreferrer" aria-label="大Z 张子健的作品集（新窗口）">大Z 张子健</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>把心事拼成画</h1>
+      <p>左右拖动画里的山，让光落在你喜欢的地方。</p>
+    </div>
+    <figure>
+      <canvas id="poster" width="540" height="720" role="img" aria-label="剪纸风景画。可拖动两侧山峦，也可以使用山谷开合滑块。"></canvas>
+    </figure>
+    <section aria-label="调整画面">
+      <fieldset>
+        <legend>此刻的心情</legend>
+        <div class="choices">
+          <button data-preset="joy" aria-pressed="true"><i aria-hidden="true"></i>雀跃</button>
+          <button data-preset="quiet" aria-pressed="false"><i aria-hidden="true"></i>宁静</button>
+          <button data-preset="longing" aria-pressed="false"><i aria-hidden="true"></i>想念</button>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label for="distance">山谷开合</label>
+        <span id="amount" aria-hidden="true">62%</span>
+      </div>
+      <input type="range" id="distance" min="0" max="100" value="62" aria-label="山谷开合，向右展开">
+      <div class="row">
+        <label for="caption">题一句话 <span>选填</span></label>
+        <span id="counter" aria-hidden="true">0 / 24</span>
+      </div>
+      <input type="text" id="caption" placeholder="写下此刻的心情" autocomplete="off">
+      <button id="save">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none">
+          <path d="M10 1V13M5 8L10 13L15 8M2 13V18H18V13"/>
+        </svg>保存海报
+      </button>
+      <p id="status" role="status">PNG  ·  1080 × 1440  ·  文字只在本机处理</p>
+      <div id="save-preview" hidden>
+        <img id="download-preview" alt="长按图片即可保存">
+      </div>
+      <noscript>请启用浏览器的 JavaScript 绘制风景。</noscript>
+    </section>
+  </main>
+</body>
+</html>
